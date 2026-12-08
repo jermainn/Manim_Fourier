@@ -1,0 +1,33 @@
+[project]
+name = "manim-fourier"
+version = "0.1.0"
+description = "Fourier epicycle animations built with Manim Community Edition"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "manim==0.22.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["ManimCairo"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"ManimCE/draw_fourier.py" = ["F403", "F405"]
