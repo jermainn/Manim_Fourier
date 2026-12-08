@@ -1,8 +1,12 @@
-from manim import *
 import itertools as it
-from _functools import reduce
 import operator as op
-import os
+from functools import reduce
+from pathlib import Path
+
+from manim import *
+
+SVG_ASSET_DIR = Path(__file__).resolve().parent / "assets" / "svg_images"
+
 
 #################################################
 #  __  __             _            _____ ______
@@ -464,7 +468,7 @@ class AbstractFourierOfTexSymbol(FourierCirclesScene):
    def construct(self):
        # This is not in the original version of the code.
        self.add_vectors_circles_path()
-       if self.wait_before_start != None:
+       if self.wait_before_start is not None:
            self.wait(self.wait_before_start)
        self.add_vector_clock()
        self.add(self.vector_clock)
@@ -552,10 +556,8 @@ class AbstractFourierFromSVG(AbstractFourierOfTexSymbol):
        self.svg_config = svg_config
        super().__init__(
            n_vectors=n_vectors,
-           run_time=10,
+           run_time=run_time,
            start_drawn=start_drawn,
-           file_name=file_name,
-           svg_config=svg_config,
            **kwargs
        )
 
@@ -609,9 +611,9 @@ class FourierOfPaths(AbstractFourierOfTexSymbol):
 
    def construct(self):
        self.add_vector_clock()
-       if self.tex != None:
+       if self.tex is not None:
            name = self.tex_class(self.tex, **self.tex_config)
-       elif self.file_name != None and self.tex == None:
+       elif self.file_name is not None and self.tex is None:
            name = SVGMobject(self.file_name, **self.svg_config)
        # jermain
        max_width = self.camera.frame_width - 2
@@ -1209,7 +1211,7 @@ class SVGDefault(FourierFromSVG):
            self,
            n_vectors=100,
            n_cycles=1,
-           file_name="c_clef", #
+           file_name=SVG_ASSET_DIR / "c_clef.svg",
            **kwargs,
    ):
        super().__init__(
@@ -1247,7 +1249,7 @@ class ZoomedActivate(FourierFromSVG):
            slow_factor=0.05,
            n_vectors=50,
            n_cycles=1,
-           file_name="c_clef",
+           file_name=SVG_ASSET_DIR / "c_clef.svg",
            include_zoom_camera=True,
            zoom_position=lambda zc: zc.to_corner(DR),
            **kwargs,
@@ -1272,7 +1274,7 @@ class ZoomedConfig(FourierFromSVG):
            slow_factor=0.05,
            n_vectors=150,
            n_cycles=1,
-           file_name="c_clef",
+           file_name=SVG_ASSET_DIR / "c_clef.svg",
            path_custom_position=lambda path: path.shift(LEFT*2),
            center_point=LEFT*2,
            circle_config={
@@ -1408,7 +1410,7 @@ class FourierOfPathsSVG(FourierOfPaths):
    def __init__(
            self,
            n_vectors=80,
-           file_name="./assets/svg_images/music_symbols.svg",
+           file_name=SVG_ASSET_DIR / "music_symbols.svg",
            svg_config={
                "stroke_color": RED,
            },
@@ -1432,7 +1434,7 @@ class FourierOfPathsMySVG(FourierOfPaths):
    def __init__(
            self,
            n_vectors=80,
-           file_name="./assets/svg_images/蓝兔.svg",
+           file_name=SVG_ASSET_DIR / "蓝兔.svg",
            svg_config={
                "stroke_color": RED,
            },
@@ -1494,7 +1496,7 @@ class CustomAnimationExample(FourierCirclesScene):
 
    def construct(self):
        t_symbol = Text("T", **self.fourier_symbol_config)
-       c_clef_symbol = SVGMobject("./assets/svg_images/c_clef.svg", **self.fourier_symbol_config)
+       c_clef_symbol = SVGMobject(SVG_ASSET_DIR / "c_clef.svg", **self.fourier_symbol_config)
        c_clef_symbol.match_height(t_symbol)
        # set gradient
        for mob in [t_symbol,c_clef_symbol]:
