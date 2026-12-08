@@ -692,10 +692,10 @@ class FourierOfTexSymbol(AbstractFourierOfTexSymbol):
         # Tex config
         tex_class=MathTex,
         tex=r"\Sigma",
-        tex_config={"fill_opacity": 0, "stroke_width": 1, "stroke_color": WHITE},
+        tex_config=None,
         # Draw config
         drawn_path_color=YELLOW,
-        interpolate_config=[0, 1],
+        interpolate_config=None,
         n_vectors=50,
         big_radius=2,
         drawn_path_stroke_width=2,
@@ -705,28 +705,33 @@ class FourierOfTexSymbol(AbstractFourierOfTexSymbol):
         n_cycles=None,
         run_time=10,
         # colors of circles
-        colors=[
-            BLUE_D,
-            BLUE_C,
-            BLUE_E,
-            GREY_BROWN,
-        ],
+        colors=None,
         # circles config
-        circle_config={"stroke_width": 1},
+        circle_config=None,
         # vector config
-        vector_config={
-            "buff": 0,
-            "max_tip_length_to_length_ratio": 0.2,
-            "tip_length": 0.15,
-            "max_stroke_width_to_length_ratio": 10,
-            "stroke_width": 1.7,
-        },
+        vector_config=None,
         base_frequency=1,
         # definition of subpaths
         parametric_function_step_size=0.001,
         **kwargs,
     ):
 
+        if vector_config is None:
+            vector_config = {
+                "buff": 0,
+                "max_tip_length_to_length_ratio": 0.2,
+                "tip_length": 0.15,
+                "max_stroke_width_to_length_ratio": 10,
+                "stroke_width": 1.7,
+            }
+        if circle_config is None:
+            circle_config = {"stroke_width": 1}
+        if colors is None:
+            colors = [BLUE_D, BLUE_C, BLUE_E, GREY_BROWN]
+        if interpolate_config is None:
+            interpolate_config = [0, 1]
+        if tex_config is None:
+            tex_config = {"fill_opacity": 0, "stroke_width": 1, "stroke_color": WHITE}
         super().__init__(
             # if start_draw = True the path start to draw
             start_drawn=start_drawn,
@@ -935,9 +940,11 @@ class InterpolateConfig0to1(FourierOfTexSymbol):
         n_vectors=30,
         run_time=15,
         tex="\\tau",
-        interpolate_config=[0, 1],  # <---------- Default
+        interpolate_config=None,  # <---------- Default
         **kwargs,
     ):
+        if interpolate_config is None:
+            interpolate_config = [0, 1]
         super().__init__(
             slow_factor=slow_factor,
             n_vectors=n_vectors,
@@ -955,9 +962,11 @@ class InterpolateConfig0_3to_1(FourierOfTexSymbol):
         n_vectors=30,
         run_time=15,
         tex="\\tau",
-        interpolate_config=[0.3, 1],  # <----------
+        interpolate_config=None,  # <----------
         **kwargs,
     ):
+        if interpolate_config is None:
+            interpolate_config = [0.3, 1]
         super().__init__(
             slow_factor=slow_factor,
             n_vectors=n_vectors,
@@ -975,9 +984,11 @@ class InterpolateConfig1_to_1(FourierOfTexSymbol):
         n_vectors=30,
         run_time=15,
         tex="\\tau",
-        interpolate_config=[1, 1],  # <---------- # always write
+        interpolate_config=None,  # <---------- # always write
         **kwargs,
     ):
+        if interpolate_config is None:
+            interpolate_config = [1, 1]
         super().__init__(
             slow_factor=slow_factor,
             n_vectors=n_vectors,
@@ -1046,9 +1057,11 @@ class CustomPosition(FourierOfTexSymbol):
         tex="\\tau",
         center_point=RIGHT * 3,
         path_custom_position=lambda mob: mob.to_edge(LEFT),
-        circle_config={"stroke_opacity": 0},
+        circle_config=None,
         **kwargs,
     ):
+        if circle_config is None:
+            circle_config = {"stroke_opacity": 0}
         super().__init__(
             n_vectors=n_vectors,
             n_cycles=n_cycles,
@@ -1111,10 +1124,10 @@ class FourierFromSVG(AbstractFourierFromSVG):
         start_drawn=True,
         # SVG file name
         file_name=None,
-        svg_config={"fill_opacity": 0, "stroke_color": WHITE, "stroke_width": 1, "height": 7},
+        svg_config=None,
         # Draw config
         drawn_path_color=YELLOW,
-        interpolate_config=[0, 1],
+        interpolate_config=None,
         n_vectors=50,
         big_radius=2,
         drawn_path_stroke_width=2,
@@ -1124,27 +1137,32 @@ class FourierFromSVG(AbstractFourierFromSVG):
         n_cycles=None,
         run_time=10,
         # colors of circles
-        colors=[
-            BLUE_D,
-            BLUE_C,
-            BLUE_E,
-            GREY_BROWN,
-        ],
+        colors=None,
         # circles config
-        circle_config={"stroke_width": 1},
+        circle_config=None,
         # vector config
-        vector_config={
-            "buff": 0,
-            "max_tip_length_to_length_ratio": 0.25,
-            "tip_length": 0.15,
-            "max_stroke_width_to_length_ratio": 10,
-            "stroke_width": 1.7,
-        },
+        vector_config=None,
         base_frequency=1,
         # definition of subpaths
         parametric_function_step_size=0.001,
         **kwargs,
     ):
+        if vector_config is None:
+            vector_config = {
+                "buff": 0,
+                "max_tip_length_to_length_ratio": 0.25,
+                "tip_length": 0.15,
+                "max_stroke_width_to_length_ratio": 10,
+                "stroke_width": 1.7,
+            }
+        if circle_config is None:
+            circle_config = {"stroke_width": 1}
+        if colors is None:
+            colors = [BLUE_D, BLUE_C, BLUE_E, GREY_BROWN]
+        if interpolate_config is None:
+            interpolate_config = [0, 1]
+        if svg_config is None:
+            svg_config = {"fill_opacity": 0, "stroke_color": WHITE, "stroke_width": 1, "height": 7}
         super().__init__(
             start_drawn=start_drawn,
             file_name=file_name,
@@ -1236,24 +1254,25 @@ class ZoomedConfig(FourierFromSVG):
         file_name=SVG_ASSET_DIR / "c_clef.svg",
         path_custom_position=lambda path: path.shift(LEFT * 2),
         center_point=LEFT * 2,
-        circle_config={
-            "stroke_width": 0.5,
-            "stroke_opacity": 0.2,
-        },
+        circle_config=None,
         # Zoom config
         include_zoom_camera=True,
         zoom_position=lambda zc: zc.to_edge(RIGHT).set_y(0),
         zoom_factor=0.5,
         zoomed_display_height=5,
         zoomed_display_width=5,
-        zoomed_camera_config={
-            "default_frame_stroke_width": 3,
-            "cairo_line_width_multiple": 0.05,
-            # What is cairo_line_width_multiple?
-            # See here: https://stackoverflow.com/questions/60765530/manim-zoom-not-preserving-line-thickness
-        },
+        zoomed_camera_config=None,
         **kwargs,
     ):
+        if zoomed_camera_config is None:
+            zoomed_camera_config = {
+                "default_frame_stroke_width": 3,
+                "cairo_line_width_multiple": 0.05,
+                # What is cairo_line_width_multiple?
+                # See here: https://stackoverflow.com/questions/60765530/manim-zoom-not-preserving-line-thickness
+            }
+        if circle_config is None:
+            circle_config = {"stroke_width": 0.5, "stroke_opacity": 0.2}
         super().__init__(
             slow_factor=slow_factor,
             n_vectors=n_vectors,
@@ -1286,9 +1305,15 @@ class ZoomedDisplayToFullScreen(FourierOfTexSymbol):
         # Zoomed display to Full screen config
         scale_zoom_camera_to_full_screen=True,
         scale_zoom_camera_to_full_screen_at=4,
-        zoom_camera_to_full_screen_config={"run_time": 4, "func": smooth, "velocity_factor": 1},
+        zoom_camera_to_full_screen_config=None,
         **kwargs,
     ):
+        if zoom_camera_to_full_screen_config is None:
+            zoom_camera_to_full_screen_config = {
+                "run_time": 4,
+                "func": smooth,
+                "velocity_factor": 1,
+            }
         super().__init__(
             slow_factor=slow_factor,
             n_vectors=n_vectors,
@@ -1309,14 +1334,16 @@ class ZoomedDisplayToFullScreenWithRestore(ZoomedDisplayToFullScreen):
     def __init__(
         self,
         run_time=20,
-        zoom_camera_to_full_screen_config={
-            "run_time": 12,
-            "func": lambda t: there_and_back_with_pause(t, 1 / 10),
-            # learn more: manimlib/utils/rate_functions.py
-            "velocity_factor": 1,
-        },
+        zoom_camera_to_full_screen_config=None,
         **kwargs,
     ):
+        if zoom_camera_to_full_screen_config is None:
+            zoom_camera_to_full_screen_config = {
+                "run_time": 12,
+                "func": lambda t: there_and_back_with_pause(t, 1 / 10),
+                # learn more: manimlib/utils/rate_functions.py
+                "velocity_factor": 1,
+            }
         super().__init__(
             run_time=run_time,
             zoom_camera_to_full_screen_config=zoom_camera_to_full_screen_config,
@@ -1344,13 +1371,13 @@ class FourierOfPathsTB(FourierOfPaths):
         n_vectors=100,
         tex_class=Text,
         tex="TB",
-        tex_config={
-            "stroke_color": RED,
-        },
+        tex_config=None,
         time_per_symbol=5,
         slow_factor=1 / 5,
         **kwargs,
     ):
+        if tex_config is None:
+            tex_config = {"stroke_color": RED}
         super().__init__(
             n_vectors=n_vectors,
             tex_class=tex_class,
@@ -1369,14 +1396,14 @@ class FourierOfPathsSVG(FourierOfPaths):
         self,
         n_vectors=80,
         file_name=SVG_ASSET_DIR / "music_symbols.svg",
-        svg_config={
-            "stroke_color": RED,
-        },
+        svg_config=None,
         time_per_symbol=4,  # 每个svg路径绘制的时间
         # 为了上一行设置的时间内将图像绘制一周，设置slow_factor如下
         slow_factor=1 / 4,
         **kwargs,
     ):
+        if svg_config is None:
+            svg_config = {"stroke_color": RED}
         super().__init__(
             n_vectors=n_vectors,
             file_name=file_name,
@@ -1393,14 +1420,14 @@ class FourierOfPathsMySVG(FourierOfPaths):
         self,
         n_vectors=80,
         file_name=SVG_ASSET_DIR / "蓝兔.svg",
-        svg_config={
-            "stroke_color": RED,
-        },
+        svg_config=None,
         time_per_symbol=4,  # 每个svg路径绘制的时间
         # 为了上一行设置的时间内将图像绘制一周，设置slow_factor如下
         slow_factor=1 / 4,
         **kwargs,
     ):
+        if svg_config is None:
+            svg_config = {"stroke_color": RED}
         super().__init__(
             n_vectors=n_vectors,
             file_name=file_name,
@@ -1434,18 +1461,21 @@ class CustomAnimationExample(FourierCirclesScene):
         self,
         n_vectors=200,
         slow_factor=0.2,
-        fourier_symbol_config={
-            "stroke_width": 0,
-            "fill_opacity": 0,
-            "height": 4,
-            "fill_color": WHITE,
-        },
-        circle_config={
-            "stroke_width": 1,
-            "stroke_opacity": 0.3,
-        },
+        fourier_symbol_config=None,
+        circle_config=None,
         **kwargs,
     ):
+        if circle_config is None:
+            circle_config = {"stroke_width": 1, "stroke_opacity": 0.3}
+        if fourier_symbol_config is None:
+            fourier_symbol_config = {
+                "stroke_width": 0,
+                "fill_opacity": 0,
+                "height": 4,
+                "fill_color": WHITE,
+            }
+        else:
+            fourier_symbol_config = dict(fourier_symbol_config)
         self.fourier_symbol_config = fourier_symbol_config
         super().__init__(
             n_vectors=n_vectors, slow_factor=slow_factor, circle_config=circle_config, **kwargs

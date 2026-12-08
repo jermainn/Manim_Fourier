@@ -53,6 +53,7 @@ def test_svg_scene_respects_requested_run_time() -> None:
         (draw_fourier.AbstractFourierFromSVG, "svg_config"),
         (draw_fourier.FourierOfPaths, "tex_config"),
         (draw_fourier.FourierOfPaths, "svg_config"),
+        (draw_fourier.CustomAnimationExample, "fourier_symbol_config"),
     ],
 )
 def test_mutable_scene_defaults_are_instance_owned(scene_class: type, attribute_name: str) -> None:
@@ -63,11 +64,30 @@ def test_mutable_scene_defaults_are_instance_owned(scene_class: type, attribute_
     assert getattr(first_scene, attribute_name) is not getattr(second_scene, attribute_name)
 
 
-def test_scene_copies_caller_owned_vector_config() -> None:
-    """Scene construction must not retain a caller-owned mutable dictionary."""
-    vector_config = {"stroke_width": 1.7}
+@pytest.mark.parametrize(
+    ("scene_class", "argument_name", "attribute_name"),
+    [
+        (
+            draw_fourier.FourierCirclesScene,
+            "vector_config",
+            "vector_config",
+        ),
+        (
+            draw_fourier.CustomAnimationExample,
+            "fourier_symbol_config",
+            "fourier_symbol_config",
+        ),
+    ],
+)
+def test_scene_copies_caller_owned_config(
+    scene_class: type,
+    argument_name: str,
+    attribute_name: str,
+) -> None:
+    """Scene construction must not retain caller-owned mutable dictionaries."""
+    config = {"stroke_width": 1.7}
 
-    scene = draw_fourier.FourierCirclesScene(vector_config=vector_config)
+    scene = scene_class(**{argument_name: config})
 
-    assert scene.vector_config == vector_config
-    assert scene.vector_config is not vector_config
+    assert getattr(scene, attribute_name) == config
+    assert getattr(scene, attribute_name) is not config
