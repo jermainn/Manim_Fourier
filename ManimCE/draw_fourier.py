@@ -35,27 +35,16 @@ class FourierCirclesScene(ZoomedScene):
         self,
         n_vectors=10,
         big_radius=2,
-        colors=[
-            BLUE_D,
-            BLUE_C,
-            BLUE_E,
-            GREY_BROWN,
-        ],  # 圆圈的颜色
-        vector_config={
-            "buff": 0,
-            "max_tip_length_to_length_ratio": 0.25,
-            "tip_length": 0.15,
-            "max_stroke_width_to_length_ratio": 8,
-            "stroke_width": 1.7,
-        },
-        circle_config={"stroke_width": 1},
+        colors=None,  # 圆圈的颜色
+        vector_config=None,
+        circle_config=None,
         base_frequency=1,
         slow_factor=0.5,
         center_point=ORIGIN,
         parametric_function_step_size=0.001,
         drawn_path_color=YELLOW,  # 绘制过程中线的颜色
         drawn_path_stroke_width=2,  #
-        interpolate_config=[0, 1],
+        interpolate_config=None,
         # Zoom config
         include_zoom_camera=False,
         scale_zoom_camera_to_full_screen=False,
@@ -64,20 +53,44 @@ class FourierCirclesScene(ZoomedScene):
         zoomed_display_height=3,
         zoomed_display_width=4,
         image_frame_stroke_width=20,
-        zoomed_camera_config={
-            "default_frame_stroke_width": 1,  # 放大框的线粗细
-            "background_opacity": 1,  # 放大框的不透明度
-            "cairo_line_width_multiple": 0.01,
-        },
+        zoomed_camera_config=None,
         zoom_position=lambda mob: mob.move_to(ORIGIN),
-        zoom_camera_to_full_screen_config={
-            "run_time": 3,
-            "func": there_and_back_with_pause,
-            "velocity_factor": 1,
-        },
+        zoom_camera_to_full_screen_config=None,
         wait_before_start=None,
         **kwargs,
     ):
+        colors = [BLUE_D, BLUE_C, BLUE_E, GREY_BROWN] if colors is None else list(colors)
+        vector_config = (
+            {
+                "buff": 0,
+                "max_tip_length_to_length_ratio": 0.25,
+                "tip_length": 0.15,
+                "max_stroke_width_to_length_ratio": 8,
+                "stroke_width": 1.7,
+            }
+            if vector_config is None
+            else dict(vector_config)
+        )
+        circle_config = {"stroke_width": 1} if circle_config is None else dict(circle_config)
+        interpolate_config = [0, 1] if interpolate_config is None else list(interpolate_config)
+        zoomed_camera_config = (
+            {
+                "default_frame_stroke_width": 1,
+                "background_opacity": 1,
+                "cairo_line_width_multiple": 0.01,
+            }
+            if zoomed_camera_config is None
+            else dict(zoomed_camera_config)
+        )
+        zoom_camera_to_full_screen_config = (
+            {
+                "run_time": 3,
+                "func": there_and_back_with_pause,
+                "velocity_factor": 1,
+            }
+            if zoom_camera_to_full_screen_config is None
+            else dict(zoom_camera_to_full_screen_config)
+        )
         self.n_vectors = n_vectors
         self.big_radius = big_radius
         self.colors = colors  #
@@ -403,14 +416,22 @@ class AbstractFourierOfTexSymbol(FourierCirclesScene):
         path_custom_position=lambda mob: mob,
         max_circle_stroke_width=1,
         tex_class=Tex,
-        tex_config={"fill_opacity": 0, "stroke_width": 1, "stroke_color": WHITE},
+        tex_config=None,
         include_zoom_camera=False,
         scale_zoom_camera_to_full_screen=False,
         scale_zoom_camera_to_full_screen_at=1,
         zoom_position=lambda mob: mob.scale(0.8).move_to(ORIGIN).to_edge(RIGHT),
         **kwargs,
     ):
-
+        tex_config = (
+            {
+                "fill_opacity": 0,
+                "stroke_width": 1,
+                "stroke_color": WHITE,
+            }
+            if tex_config is None
+            else dict(tex_config)
+        )
         self.n_cycles = n_cycles
         self.run_time = run_time
         self.tex = tex
@@ -517,9 +538,19 @@ class AbstractFourierFromSVG(AbstractFourierOfTexSymbol):
         run_time=10,
         start_drawn=True,
         file_name=None,
-        svg_config={"fill_opacity": 0, "stroke_color": WHITE, "stroke_width": 1, "height": 7},
+        svg_config=None,
         **kwargs,
     ):
+        svg_config = (
+            {
+                "fill_opacity": 0,
+                "stroke_color": WHITE,
+                "stroke_width": 1,
+                "height": 7,
+            }
+            if svg_config is None
+            else dict(svg_config)
+        )
         self.file_name = file_name
         self.svg_config = svg_config
         super().__init__(n_vectors=n_vectors, run_time=run_time, start_drawn=start_drawn, **kwargs)
@@ -542,12 +573,8 @@ class FourierOfPaths(AbstractFourierOfTexSymbol):
         tex_class=Tex,
         tex=None,
         file_name=None,
-        tex_config={
-            "stroke_color": WHITE,
-            "fill_opacity": 0,
-            "stroke_width": 3,
-        },
-        svg_config={},
+        tex_config=None,
+        svg_config=None,
         time_per_symbol=5,
         slow_factor=0.2,
         parametric_function_step_size=0.01,
@@ -555,6 +582,16 @@ class FourierOfPaths(AbstractFourierOfTexSymbol):
         scale_zoom_camera_to_full_screen=False,
         **kwargs,
     ):
+        tex_config = (
+            {
+                "stroke_color": WHITE,
+                "fill_opacity": 0,
+                "stroke_width": 3,
+            }
+            if tex_config is None
+            else dict(tex_config)
+        )
+        svg_config = {} if svg_config is None else dict(svg_config)
         self.file_name = file_name
         self.svg_config = svg_config
         self.time_per_symbol = time_per_symbol

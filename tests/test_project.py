@@ -39,3 +39,35 @@ def test_svg_scene_respects_requested_run_time() -> None:
     """AbstractFourierFromSVG must forward the caller's run time unchanged."""
     scene = draw_fourier.SVGDefault(run_time=3)
     assert scene.run_time == 3
+
+
+@pytest.mark.parametrize(
+    ("scene_class", "attribute_name"),
+    [
+        (draw_fourier.FourierCirclesScene, "colors"),
+        (draw_fourier.FourierCirclesScene, "vector_config"),
+        (draw_fourier.FourierCirclesScene, "circle_config"),
+        (draw_fourier.FourierCirclesScene, "interpolate_config"),
+        (draw_fourier.FourierCirclesScene, "zoom_camera_to_full_screen_config"),
+        (draw_fourier.AbstractFourierOfTexSymbol, "tex_config"),
+        (draw_fourier.AbstractFourierFromSVG, "svg_config"),
+        (draw_fourier.FourierOfPaths, "tex_config"),
+        (draw_fourier.FourierOfPaths, "svg_config"),
+    ],
+)
+def test_mutable_scene_defaults_are_instance_owned(scene_class: type, attribute_name: str) -> None:
+    """Each scene instance must own its mutable configuration objects."""
+    first_scene = scene_class()
+    second_scene = scene_class()
+
+    assert getattr(first_scene, attribute_name) is not getattr(second_scene, attribute_name)
+
+
+def test_scene_copies_caller_owned_vector_config() -> None:
+    """Scene construction must not retain a caller-owned mutable dictionary."""
+    vector_config = {"stroke_width": 1.7}
+
+    scene = draw_fourier.FourierCirclesScene(vector_config=vector_config)
+
+    assert scene.vector_config == vector_config
+    assert scene.vector_config is not vector_config
